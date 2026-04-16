@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Washington County High School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#243b53',
+                            900: '#102a43',
+                            950: '#0a1929',
+                        },
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fff3c4',
+                            200: '#fce588',
+                            300: '#fadb5f',
+                            400: '#f7c948',
+                            500: '#f0b429',
+                            600: '#de911d',
+                            700: '#cb6e17',
+                            800: '#b44d12',
+                            900: '#8d2b0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #fafaf9; }
+        ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float 7s ease-in-out infinite 2s; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #102a43 0%, #1a3a5c 30%, #243b53 60%, #102a43 100%);
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #f0b429, #f7c948, #fce588);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .image-zoom {
+            transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .image-zoom:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .stat-counter {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .marquee {
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-[#FBF9F6] font-sans text-stone-900 antialiased">
+
+    <!-- Top Bar -->
+    <div class="bg-navy-950 text-white text-xs py-2 px-4 sm:px-8 relative z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5 opacity-80">
+                    <i data-lucide="phone" class="w-3 h-3"></i>
+                    (555) 123-4567
+                </span>
+                <span class="hidden sm:flex items-center gap-1.5 opacity-80">
+                    <i data-lucide="mail" class="w-3 h-3"></i>
+                    info@wchs.edu
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#" class="opacity-70 hover:opacity-100 transition-opacity"><i data-lucide="facebook" class="w-3.5 h-3.5"></i></a>
+                <a href="#" class="opacity-70 hover:opacity-100 transition-opacity"><i data-lucide="instagram" class="w-3.5 h-3.5"></i></a>
+                <a href="#" class="opacity-70 hover:opacity-100 transition-opacity"><i data-lucide="twitter" class="w-3.5 h-3.5"></i></a>
+                <a href="#" class="opacity-70 hover:opacity-100 transition-opacity"><i data-lucide="youtube" class="w-3.5 h-3.5"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="sticky top-0 z-40 bg-white/90 nav-blur border-b border-stone-200/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 lg:w-12 lg:h-12 bg-navy-900 rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
+                        <span class="text-gold-400 font-serif font-bold text-lg lg:text-xl">W</span>
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="text-navy-900 font-semibold text-sm lg:text-base tracking-tight block leading-tight">Washington County</span>
+                        <span class="text-navy-500 text-xs tracking-wider uppercase font-medium">High School</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="#home" class="px-4 py-2 text-sm font-medium text-navy-900 rounded-lg hover:bg-navy-50 transition-colors">Home</a>
+                    <div class="relative group">
+                        <button class="px-4 py-2 text-sm font-medium text-stone-600 rounded-lg hover:bg-navy-50 hover:text-navy-900 transition-colors flex items-center gap-1">
+                            About
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-1 w-52 bg-white rounded-xl shadow-xl border border-stone-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+                            <a href="#about" class="block px-4 py-2.5 text-sm text-stone-600 hover:text-navy-900 hover:bg-navy-50 transition-colors">Our Story</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-stone-600 hover:text-navy-900 hover:bg-navy-50 transition-colors">Leadership</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-stone-600 hover:text-navy-900 hover:bg-navy-50 transition-colors">School Profile</a>
+                            <a href="#" class="block px-4 py-2.5 text-sm text-stone-600 hover:text-navy-900 hover:bg-navy-50 transition-colors">Accreditation</a>
+                        </div>
+                    </div>
+                    <a href="#academics" class="px-4 py-2 text-sm font-medium text-stone-600 rounded-lg hover:bg-navy-50 hover:text-navy-900 transition-colors">Academics</a>
+                    <a href="#programs" class="px-4 py-2 text-sm font-medium text-stone-600 rounded-lg hover:bg-navy-50 hover:text-navy-900 transition-colors">Programs</a>
+                    <a href="#news" class="px-4 py-2 text-sm font-medium text-stone-600 rounded-lg hover:bg-navy-50 hover:text-navy-900 transition-colors">News</a>
+                    <a href="#events" class="px-4 py-2 text-sm font-medium text-stone-600 rounded-lg hover:bg-navy-50 hover:text-navy-900 transition-colors">Events</a>
+                    <a href="#contact" class="px-4 py-2 text-sm font-medium text-stone-600 rounded-lg hover:bg-navy-50 hover:text-navy-900 transition-colors">Contact</a>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center gap-3">
+                    <a href="#" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-navy-900 text-white text-sm font-medium rounded-xl hover:bg-navy-800 transition-all shadow-md hover:shadow-lg">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        Student Portal
+                    </a>
+                    <button id="menuToggle" class="lg:hidden p-2 rounded-lg hover:bg-stone-100 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5 text-navy-900"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-y-0 right-0 w-80 max-w-full bg-white z-50 shadow-2xl overflow-y-auto">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-navy-900 rounded-xl flex items-center justify-center">
+                        <span class="text-gold-400 font-serif font-bold text-lg">W</span>
+                    </div>
+                    <span class="text-navy-900 font-semibold text-sm">WCHS</span>
+                </div>
+                <button id="menuClose" class="p-2 rounded-lg hover:bg-stone-100 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-1">
+                <a href="#home" class="block px-4 py-3 text-base font-medium text-navy-900 rounded-xl hover:bg-navy-50 transition-colors">Home</a>
+                <a href="#about" class="block px-4 py-3 text-base font-medium text-stone-600 rounded-xl hover:bg-navy-50 hover:text-navy-900 transition-colors">About Us</a>
+                <a href="#academics" class="block px-4 py-3 text-base font-medium text-stone-600 rounded-xl hover:bg-navy-50 hover:text-navy-900 transition-colors">Academics</a>
+                <a href="#programs" class="block px-4 py-3 text-base font-medium text-stone-600 rounded-xl hover:bg-navy-50 hover:text-navy-900 transition-colors">Programs</a>
+                <a href="#news" class="block px-4 py-3 text-base font-medium text-stone-600 rounded-xl hover:bg-navy-50 hover:text-navy-900 transition-colors">News</a>
+                <a href="#events" class="block px-4 py-3 text-base font-medium text-stone-600 rounded-xl hover:bg-navy-50 hover:text-navy-900 transition-colors">Events</a>
+                <a href="#contact" class="block px-4 py-3 text-base font-medium text-stone-600 rounded-xl hover:bg-navy-50 hover:text-navy-900 transition-colors">Contact</a>
+            </div>
+            <div class="mt-8 pt-6 border-t border-stone-100">
+                <a href="#" class="flex items-center justify-center gap-2 w-full px-5 py-3 bg-navy-900 text-white text-sm font-medium rounded-xl hover:bg-navy-800 transition-all">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    Student Portal
+                </a>
+            </div>
+        </div>
+    </div>
+    <div id="menuOverlay" class="fixed inset-0 bg-black/40 z-40 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient relative overflow-hidden min-h-[600px] lg:min-h-[700px] flex items-center">
+        <!-- Decorative Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-navy-400/20 rounded-full blur-3xl animate-float-delayed"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold-500/5 rounded-full blur-3xl"></div>
+            <!-- Grid pattern -->
+            <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><line x1=%2260%22 y1=%220%22 x2=%2260%22 y2=%2260%22 stroke=%22white%22 stroke-width=%221%22/><line x1=%220%22 y1=%2260%22 x2=%2260%22 y2=%2260%22 stroke=%22white%22 stroke-width=%221%22/></svg>');"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 border border-white/20 rounded-full mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 bg-gold-400 rounded-full animate-pulse"></span>
+                        <span class="text-white/80 text-xs font-medium tracking-wide uppercase">Enrolling for 2025-2026</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-serif font-medium text-white leading-[1.1] tracking-tight mb-6">
+                        Where
+                        <span class="gold-gradient"> Excellence</span>
+                        <br>Begins
+                    </h1>
+                    <p class="text-lg lg:text-xl text-navy-200 leading-relaxed max-w-lg mb-8">
+                        Nurturing minds, building character, and preparing students for a world of opportunities since 1952.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#about" class="inline-flex items-center gap-2 px-7 py-3.5 bg-gold-500 text-navy-950 text-sm font-semibold rounded-xl hover:bg-gold-400 transition-all shadow-lg hover:shadow-xl hover:shadow-gold-500/20">
+                            Discover WCHS
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 text-white text-sm font-medium rounded-xl hover:bg-white/20 transition-all border border-white/20 backdrop-blur-sm">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                            Virtual Tour
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/10">
+                        <div>
+                            <div class="text-2xl lg:text-3xl font-serif font-semibold text-white stat-counter" data-target="1250">0</div>
+                            <div class="text-xs text-navy-300 mt-1 uppercase tracking-wider">Students</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl lg:text-3xl font-serif font-semibold text-white stat-counter" data-target="98">0</div>
+                            <div class="text-xs text-navy-300 mt-1 uppercase tracking-wider">% Grad Rate</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl lg:text-3xl font-serif font-semibold text-white stat-counter" data-target="45">0</div>
+                            <div class="text-xs text-navy-300 mt-1 uppercase tracking-wider">Clubs & Orgs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="hidden lg:block relative">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/wchs-students/600/700.jpg" alt="WCHS Students" class="rounded-3xl shadow-2xl object-cover w-full h-[500px] xl:h-[580px]">
+                        <div class="absolute inset-0 rounded-3xl bg-gradient-to-t from-navy-950/30 to-transparent"></div>
+                    </div>
+                    <!-- Floating Card 1 -->
+                    <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 animate-float">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center">
+                                <i data-lucide="award" class="w-6 h-6 text-emerald-600"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-navy-900">AP Honor Roll</div>
+                                <div class="text-xs text-stone-500">National Recognition</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Card 2 -->
+                    <div class="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl p-4 animate-float-delayed">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-gold-50 rounded-xl flex items-center justify-center">
+                                <i data-lucide="trophy" class="w-6 h-6 text-gold-600"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-navy-900">State Champions</div>
+                                <div class="text-xs text-stone-500">3 Sports in 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40">
+            <span class="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- Announcement Bar -->
+    <div class="bg-gold-500 text-navy-950 overflow-hidden">
+        <div class="flex whitespace-nowrap">
+            <div class="marquee flex items-center gap-8 py-3 px-4 text-sm font-medium">
+                <span class="flex items-center gap-2"><i data-lucide="megaphone" class="w-4 h-4"></i> Spring Break: March 24-28</span>
+                <span class="text-navy-900/30">•</span>
+                <span class="flex items-center gap-2"><i data-lucide="star" class="w-4 h-4"></i> WCHS named Blue Ribbon School for 2025</span>
+                <span class="text-navy-900/30">•</span>
+                <span class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4"></i> Prom tickets on sale now — April 12th</span>
+                <span class="text-navy-900/30">•</span>
+                <span class="flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4"></i> Senior Cap & Gown orders due by April 1st</span>
+                <span class="text-navy-900/30">•</span>
+                <span class="flex items-center gap-2"><i data-lucide="megaphone" class="w-4 h-4"></i> Spring Break: March 24-28</span>
+                <span class="text-navy-900/30">•</span>
+                <span class="flex items-center gap-2"><i data-lucide="star" class="w-4 h-4"></i> WCHS named Blue Ribbon School for 2025</span>
+                <span class="text-navy-900/30">•</span>
+                <span class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4"></i> Prom tickets on sale now — April 12th</span>
+                <span class="text-navy-900/30">•</span>
+                <span class="flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4"></i> Senior Cap & Gown orders due by April 1st</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Grid -->
+                <div class="relative reveal">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://picsum.photos/seed/wchs-lib/400/500.jpg" alt="Library" class="rounded-2xl shadow-lg object-cover w-full h-64 image-zoom">
+                            <img src="https://picsum.photos/seed/wchs-class/400/300.jpg" alt="Classroom" class="rounded-2xl shadow-lg object-cover w-full h-44 image-zoom">
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <img src="https://picsum.photos/seed/wchs-sport/400/300.jpg" alt="Sports" class="rounded-2xl shadow-lg object-cover w-full h-44 image-zoom">
+                            <img src="https://picsum.photos/seed/wchs-art/400/500.jpg" alt="Arts" class="rounded-2xl shadow-lg object-cover w-full h-64 image-zoom">
+                        </div>
+                    </div>
+                    <!-- Accent -->
+                    <div class="absolute -z-10 -bottom-4 -right-4 w-72 h-72 bg-gold-100/50 rounded-full blur-3xl"></div>
+                </div>
+
+                <!-- Content -->
+                <div class="reveal delay-200">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-navy-50 rounded-full mb-4">
+                        <span class="w-1.5 h-1.5 bg-navy-500 rounded-full"></span>
+                        <span class="text-[11px] font-semibold tracking-[0.15em] uppercase text-navy-700">About Our School</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-medium tracking-tight text-navy-900 leading-[1.15] mb-6">
+                        A Legacy of
+                        <br><span class="text-gold-600">Academic Excellence</span>
+                    </h2>
+                    <p class="text-lg text-stone-600 leading-relaxed mb-6">
+                        Founded in 1952, Washington County High School has been a cornerstone of education in our community. We believe in developing the whole student — academically, athletically, and artistically.
+                    </p>
+                    <p class="text-base text-stone-500 leading-relaxed mb-8">
+                        Our dedicated faculty of 85+ educators creates an engaging learning environment where every student is challenged to reach their full potential. With state-of-the-art facilities and a commitment to innovation, WCHS prepares students not just for college, but for life.
+                    </p>
+
+                    <!-- Features -->
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="book-open" class="w-5 h-5 text-emerald-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-navy-900">20+ AP Courses</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">College-level curriculum</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="cpu" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-navy-900">STEM Focus</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">Robotics & coding labs</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="palette" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-navy-900">Arts Program</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">Theater, music & visual arts</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-gold-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="users" class="w-5 h-5 text-gold-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-navy-900">1:15 Ratio</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">Personalized attention</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="inline-flex items-center gap-2 text-navy-900 font-medium text-sm hover:text-gold-600 transition-colors group">
+                        Learn more about our history
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academics Section -->
+    <section id="academics" class="py-24 lg:py-32 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-navy-50/50 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-navy-50 rounded-full mb-4">
+                    <span class="w-1.5 h-1.5 bg-navy-500 rounded-full"></span>
+                    <span class="text-[11px] font-semibold tracking-[0.15em] uppercase text-navy-700">Academics</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-medium tracking-tight text-navy-900 leading-[1.15] mb-4">
+                    Pathways to <span class="text-gold-600">Success</span>
+                </h2>
+                <p class="text-lg text-stone-500 leading-relaxed">
+                    Our comprehensive academic programs ensure every student finds their passion and builds a strong foundation for the future.
+                </p>
+            </div>
+
+            <!-- Academic Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="reveal delay-100 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl p-8 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="flask-conical" class="w-7 h-7 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-medium text-navy-900 mb-3">Science & Research</h3>
+                    <p class="text-sm text-stone-500 leading-relaxed mb-4">Biology, Chemistry, Physics, Environmental Science with hands-on lab experiences and research opportunities.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">AP Bio</span>
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">AP Chem</span>
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">AP Physics</span>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="reveal delay-200 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl p-8 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="code-2" class="w-7 h-7 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-medium text-navy-900 mb-3">Technology & CS</h3>
+                    <p class="text-sm text-stone-500 leading-relaxed mb-4">Computer Science, Web Development, Cybersecurity, and Robotics programs with industry certifications.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">AP CS</span>
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">Robotics</span>
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">CyberSec</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="reveal delay-300 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl p-8 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="pen-tool" class="w-7 h-7 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-medium text-navy-900 mb-3">Humanities & Arts</h3>
+                    <p class="text-sm text-stone-500 leading-relaxed mb-4">Literature, History, Philosophy, Studio Art, and Performing Arts with award-winning programs.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">AP English</span>
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">AP Art</span>
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">Theater</span>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="reveal delay-100 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl p-8 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="calculator" class="w-7 h-7 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-medium text-navy-900 mb-3">Mathematics</h3>
+                    <p class="text-sm text-stone-500 leading-relaxed mb-4">From Algebra to Multivariable Calculus and Statistics, our math program builds strong analytical skills.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">AP Calc BC</span>
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">AP Stats</span>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="reveal delay-200 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl p-8 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="globe" class="w-7 h-7 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-medium text-navy-900 mb-3">World Languages</h3>
+                    <p class="text-sm text-stone-500 leading-relaxed mb-4">Spanish, French, Mandarin, and Latin with cultural immersion experiences and exchange programs.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">AP Spanish</span>
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">AP French</span>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="reveal delay-300 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl p-8 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="briefcase" class="w-7 h-7 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-medium text-navy-900 mb-3">Career & Technical</h3>
+                    <p class="text-sm text-stone-500 leading-relaxed mb-4">Business, Engineering, Health Sciences, and Culinary Arts with real-world certifications.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">CNA</span>
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">CAD</span>
+                        <span class="px-2.5 py-1 bg-navy-50 text-navy-700 text-xs font-medium rounded-md">Culinary</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Showcase -->
+    <section id="programs" class="py-24 lg:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-gold-50 rounded-full mb-4">
+                    <span class="w-1.5 h-1.5 bg-gold-500 rounded-full"></span>
+                    <span class="text-[11px] font-semibold tracking-[0.15em] uppercase text-gold-700">Beyond the Classroom</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-medium tracking-tight text-navy-900 leading-[1.15] mb-4">
+                    Student <span class="text-gold-600">Life</span>
+                </h2>
+                <p class="text-lg text-stone-500 leading-relaxed">
+                    From championship athletics to award-winning arts, there's something for every student at WCHS.
+                </p>
+            </div>
+
+            <!-- Program Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Athletics -->
+                <div class="reveal delay-100 group relative rounded-3xl overflow-hidden h-80 cursor-pointer">
+                    <img src="https://picsum.photos/seed/wchs-athletics/800/500.jpg" alt="Athletics" class="absolute inset-0 w-full h-full object-cover image-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="trophy" class="w-5 h-5 text-gold-400"></i>
+                            <span class="text-gold-400 text-xs font-semibold uppercase tracking-wider">Athletics</span>
+                        </div>
+                        <h3 class="text-2xl font-serif font-medium text-white mb-2">Championship Athletics</h3>
+                        <p class="text-sm text-white/70 mb-4 max-w-md">18 varsity sports with state-of-the-art facilities. Go Wildcats!</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-white text-sm font-medium group-hover:gap-3 transition-all">
+                            View Sports
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Performing Arts -->
+                <div class="reveal delay-200 group relative rounded-3xl overflow-hidden h-80 cursor-pointer">
+                    <img src="https://picsum.photos/seed/wchs-theater/800/500.jpg" alt="Performing Arts" class="absolute inset-0 w-full h-full object-cover image-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="music" class="w-5 h-5 text-gold-400"></i>
+                            <span class="text-gold-400 text-xs font-semibold uppercase tracking-wider">Performing Arts</span>
+                        </div>
+                        <h3 class="text-2xl font-serif font-medium text-white mb-2">Arts & Performance</h3>
+                        <p class="text-sm text-white/70 mb-4 max-w-md">Theater, band, choir, and orchestra programs recognized regionally and nationally.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-white text-sm font-medium group-hover:gap-3 transition-all">
+                            Explore Programs
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Clubs -->
+                <div class="reveal delay-100 group relative rounded-3xl overflow-hidden h-80 cursor-pointer">
+                    <img src="https://picsum.photos/seed/wchs-clubs/800/500.jpg" alt="Clubs" class="absolute inset-0 w-full h-full object-cover image-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="puzzle" class="w-5 h-5 text-gold-400"></i>
+                            <span class="text-gold-400 text-xs font-semibold uppercase tracking-wider">Organizations</span>
+                        </div>
+                        <h3 class="text-2xl font-serif font-medium text-white mb-2">Clubs & Organizations</h3>
+                        <p class="text-sm text-white/70 mb-4 max-w-md">45+ student-led clubs including NHS, Student Council, Debate, and more.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-white text-sm font-medium group-hover:gap-3 transition-all">
+                            See All Clubs
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Community Service -->
+                <div class="reveal delay-200 group relative rounded-3xl overflow-hidden h-80 cursor-pointer">
+                    <img src="https://picsum.photos/seed/wchs-volunteer/800/500.jpg" alt="Community" class="absolute inset-0 w-full h-full object-cover image-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="heart-handshake" class="w-5 h-5 text-gold-400"></i>
+                            <span class="text-gold-400 text-xs font-semibold uppercase tracking-wider">Service</span>
+                        </div>
+                        <h3 class="text-2xl font-serif font-medium text-white mb-2">Community Service</h3>
+                        <p class="text-sm text-white/70 mb-4 max-w-md">50,000+ volunteer hours annually. Making a difference in Washington County and beyond.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-white text-sm font-medium group-hover:gap-3 transition-all">
+                            Get Involved
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 lg:py-24 bg-navy-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><circle cx=%2220%22 cy=%2220%22 r=%221%22 fill=%22white%22/></svg>');"></div>
+        <div class="absolute -top-20 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                <div class="text-center reveal">
+                    <div class="text-4xl lg:text-5xl font-serif font-semibold text-white stat-counter" data-target="1250">0</div>
+                    <div class="text-sm text-navy-300 mt-2">Students Enrolled</div>
+                </div>
+                <div class="text-center reveal delay-100">
+                    <div class="text-4xl lg:text-5xl font-serif font-semibold text-gold-400 stat-counter" data-target="98">0</div>
+                    <div class="text-sm text-navy-300 mt-2">Graduation Rate %</div>
+                </div>
+                <div class="text-center reveal delay-200">
+                    <div class="text-4xl lg:text-5xl font-serif font-semibold text-white stat-counter" data-target="85">0</div>
+                    <div class="text-sm text-navy-300 mt-2">Faculty Members</div>
+                </div>
+                <div class="text-center reveal delay-300">
+                    <div class="text-4xl lg:text-5xl font-serif font-semibold text-gold-400 stat-counter" data-target="72">0</div>
+                    <div class="text-sm text-navy-300 mt-2 flex items-center justify-center gap-1">
+                        Years of
+                        <svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="py-24 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-12 gap-4 reveal">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-navy-50 rounded-full mb-4">
+                        <span class="w-1.5 h-1.5 bg-navy-500 rounded-full"></span>
+                        <span class="text-[11px] font-semibold tracking-[0.15em] uppercase text-navy-700">Latest Updates</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-medium tracking-tight text-navy-900">News & Stories</h2>
+                </div>
+                <a href="#" class="inline-flex items-center gap-2 text-navy-900 font-medium text-sm hover:text-gold-600 transition-colors group">
+                    View All News
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- News 1 -->
+                <article class="reveal delay-100 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl overflow-hidden group">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://picsum.photos/seed/wchs-news1/600/400.jpg" alt="News" class="w-full h-full object-cover image-zoom">
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-gold-500 text-navy-950 text-xs font-semibold rounded-full">Featured</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 text-xs text-stone-400 mb-3">
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> March 15, 2025</span>
+                            <span>•</span>
+                            <span>Achievement</span>
+                        </div>
+                        <h3 class="text-lg font-serif font-medium text-navy-900 mb-2 group-hover:text-gold-600 transition-colors leading-snug">WCHS Receives National Blue Ribbon School Award</h3>
+                        <p class="text-sm text-stone-500 leading-relaxed line-clamp-3">Washington County High School has been recognized as a 2025 National Blue Ribbon School by the U.S. Department of Education...</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-navy-900 text-sm font-medium mt-4 hover:text-gold-600 transition-colors group/link">
+                            Read More
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </article>
+                <!-- News 2 -->
+                <article class="reveal delay-200 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl overflow-hidden group">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://picsum.photos/seed/wchs-news2/600/400.jpg" alt="News" class="w-full h-full object-cover image-zoom">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 text-xs text-stone-400 mb-3">
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> March 10, 2025</span>
+                            <span>•</span>
+                            <span>Sports</span>
+                        </div>
+                        <h3 class="text-lg font-serif font-medium text-navy-900 mb-2 group-hover:text-gold-600 transition-colors leading-snug">Wildcats Basketball Claims State Championship Title</h3>
+                        <p class="text-sm text-stone-500 leading-relaxed line-clamp-3">The varsity basketball team defeated Lincoln High 78-65 to win the state championship for the first time since 2018...</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-navy-900 text-sm font-medium mt-4 hover:text-gold-600 transition-colors group/link">
+                            Read More
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </article>
+                <!-- News 3 -->
+                <article class="reveal delay-300 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl overflow-hidden group">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://picsum.photos/seed/wchs-news3/600/400.jpg" alt="News" class="w-full h-full object-cover image-zoom">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 text-xs text-stone-400 mb-3">
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> March 5, 2025</span>
+                            <span>•</span>
+                            <span>Academics</span>
+                        </div>
+                        <h3 class="text-lg font-serif font-medium text-navy-900 mb-2 group-hover:text-gold-600 transition-colors leading-snug">Robotics Team Advances to World Championships</h3>
+                        <p class="text-sm text-stone-500 leading-relaxed line-clamp-3">After winning the regional competition, the WCHS Robotics Team "Circuit Breakers" will represent the school at the FIRST World Championships...</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-navy-900 text-sm font-medium mt-4 hover:text-gold-600 transition-colors group/link">
+                            Read More
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-24 lg:py-32 relative overflow-hidden">
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-gold-100/40 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-5 gap-12 lg:gap-16">
+                <!-- Left -->
+                <div class="lg:col-span-2 reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-gold-50 rounded-full mb-4">
+                        <span class="w-1.5 h-1.5 bg-gold-500 rounded-full"></span>
+                        <span class="text-[11px] font-semibold tracking-[0.15em] uppercase text-gold-700">Upcoming</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-medium tracking-tight text-navy-900 leading-[1.15] mb-4">
+                        School <span class="text-gold-600">Events</span>
+                    </h2>
+                    <p class="text-base text-stone-500 leading-relaxed mb-8">
+                        Stay connected with everything happening at WCHS. From academic events to athletic competitions, find it all here.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-navy-900 text-white text-sm font-medium rounded-xl hover:bg-navy-800 transition-all shadow-md hover:shadow-lg">
+                        Full Calendar
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                    </a>
+
+                    <!-- Mini Calendar Visual -->
+                    <div class="mt-8 bg-white rounded-2xl border border-stone-100 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm font-semibold text-navy-900">March 2025</span>
+                            <div class="flex gap-1">
+                                <button class="p-1 rounded-lg hover:bg-stone-100 transition-colors"><i data-lucide="chevron-left" class="w-4 h-4 text-stone-400"></i></button>
+                                <button class="p-1 rounded-lg hover:bg-stone-100 transition-colors"><i data-lucide="chevron-right" class="w-4 h-4 text-stone-400"></i></button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-1 text-center">
+                            <span class="text-[10px] text-stone-400 font-medium py-1">S</span>
+                            <span class="text-[10px] text-stone-400 font-medium py-1">M</span>
+                            <span class="text-[10px] text-stone-400 font-medium py-1">T</span>
+                            <span class="text-[10px] text-stone-400 font-medium py-1">W</span>
+                            <span class="text-[10px] text-stone-400 font-medium py-1">T</span>
+                            <span class="text-[10px] text-stone-400 font-medium py-1">F</span>
+                            <span class="text-[10px] text-stone-400 font-medium py-1">S</span>
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                            <span class="text-xs text-stone-400 py-1.5">1</span>
+                            <span class="text-xs text-stone-700 py-1.5">2</span>
+                            <span class="text-xs text-stone-700 py-1.5">3</span>
+                            <span class="text-xs text-stone-700 py-1.5">4</span>
+                            <span class="text-xs text-stone-700 py-1.5">5</span>
+                            <span class="text-xs text-stone-700 py-1.5">6</span>
+                            <span class="text-xs text-stone-700 py-1.5">7</span>
+                            <span class="text-xs text-stone-700 py-1.5">8</span>
+                            <span class="text-xs text-stone-700 py-1.5">9</span>
+                            <span class="text-xs text-stone-700 py-1.5">10</span>
+                            <span class="text-xs text-stone-700 py-1.5">11</span>
+                            <span class="text-xs text-stone-700 py-1.5">12</span>
+                            <span class="text-xs text-stone-700 py-1.5">13</span>
+                            <span class="text-xs text-stone-700 py-1.5">14</span>
+                            <span class="text-xs text-stone-700 py-1.5">15</span>
+                            <span class="text-xs text-stone-700 py-1.5">16</span>
+                            <span class="text-xs text-stone-700 py-1.5">17</span>
+                            <span class="text-xs text-stone-700 py-1.5">18</span>
+                            <span class="text-xs text-stone-700 py-1.5">19</span>
+                            <span class="text-xs text-stone-700 py-1.5">20</span>
+                            <span class="text-xs text-stone-700 py-1.5">21</span>
+                            <span class="text-xs text-stone-700 py-1.5">22</span>
+                            <span class="text-xs text-stone-700 py-1.5">23</span>
+                            <span class="text-xs font-semibold text-white bg-navy-900 rounded-lg py-1.5">24</span>
+                            <span class="text-xs font-semibold text-white bg-navy-900 rounded-lg py-1.5">25</span>
+                            <span class="text-xs font-semibold text-white bg-navy-900 rounded-lg py-1.5">26</span>
+                            <span class="text-xs font-semibold text-white bg-navy-900 rounded-lg py-1.5">27</span>
+                            <span class="text-xs font-semibold text-white bg-navy-900 rounded-lg py-1.5">28</span>
+                            <span class="text-xs text-stone-700 py-1.5">29</span>
+                            <span class="text-xs text-stone-700 py-1.5">30</span>
+                            <span class="text-xs text-stone-700 py-1.5">31</span>
+                        </div>
+                        <div class="mt-3 flex items-center gap-2">
+                            <span class="w-3 h-3 bg-navy-900 rounded"></span>
+                            <span class="text-[10px] text-stone-500">Spring Break</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right - Event Cards -->
+                <div class="lg:col-span-3 space-y-4">
+                    <!-- Event 1 -->
+                    <div class="reveal delay-100 card-hover bg-white border border-stone-100 rounded-2xl p-5 flex gap-5 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 bg-navy-900 rounded-xl flex flex-col items-center justify-center text-white">
+                            <span class="text-xs font-medium text-navy-300">APR</span>
+                            <span class="text-xl font-serif font-semibold leading-none">02</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-semibold rounded-md uppercase">Academic</span>
+                            </div>
+                            <h4 class="text-base font-semibold text-navy-900 mb-1">AP Exam Prep Sessions Begin</h4>
+                            <p class="text-sm text-stone-500">After-school study sessions for all AP courses. Snacks provided. Library, 3:30-5:30 PM.</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-stone-300 flex-shrink-0 mt-2"></i>
+                    </div>
+                    <!-- Event 2 -->
+                    <div class="reveal delay-200 card-hover bg-white border border-stone-100 rounded-2xl p-5 flex gap-5 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 bg-gold-500 rounded-xl flex flex-col items-center justify-center text-navy-950">
+                            <span class="text-xs font-medium text-navy-900/60">APR</span>
+                            <span class="text-xl font-serif font-semibold leading-none">12</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 bg-purple-50 text-purple-700 text-[10px] font-semibold rounded-md uppercase">Social</span>
+                                <span class="px-2 py-0.5 bg-gold-50 text-gold-700 text-[10px] font-semibold rounded-md uppercase">Popular</span>
+                            </div>
+                            <h4 class="text-base font-semibold text-navy-900 mb-1">Senior Prom — "A Night in Paris"</h4>
+                            <p class="text-sm text-stone-500">Grand Ballroom, Washington Hotel. Tickets $75. Semi-formal attire. 7:00 PM - 11:00 PM.</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-stone-300 flex-shrink-0 mt-2"></i>
+                    </div>
+                    <!-- Event 3 -->
+                    <div class="reveal delay-200 card-hover bg-white border border-stone-100 rounded-2xl p-5 flex gap-5 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 bg-navy-900 rounded-xl flex flex-col items-center justify-center text-white">
+                            <span class="text-xs font-medium text-navy-300">APR</span>
+                            <span class="text-xl font-serif font-semibold leading-none">18</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-semibold rounded-md uppercase">Arts</span>
+                            </div>
+                            <h4 class="text-base font-semibold text-navy-900 mb-1">Spring Musical: "Into the Woods"</h4>
+                            <p class="text-sm text-stone-500">Performing Arts Center. Friday & Saturday at 7 PM, Sunday at 2 PM. $12 adults, $8 students.</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-stone-300 flex-shrink-0 mt-2"></i>
+                    </div>
+                    <!-- Event 4 -->
+                    <div class="reveal delay-300 card-hover bg-white border border-stone-100 rounded-2xl p-5 flex gap-5 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 bg-navy-900 rounded-xl flex flex-col items-center justify-center text-white">
+                            <span class="text-xs font-medium text-navy-300">APR</span>
+                            <span class="text-xl font-serif font-semibold leading-none">25</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 bg-red-50 text-red-700 text-[10px] font-semibold rounded-md uppercase">Sports</span>
+                            </div>
+                            <h4 class="text-base font-semibold text-navy-900 mb-1">Spring Sports Banquet</h4>
+                            <p class="text-sm text-stone-500">Celebrating all spring sports athletes and coaches. Cafeteria, 6:00 PM. RSVP by April 20.</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-stone-300 flex-shrink-0 mt-2"></i>
+                    </div>
+                    <!-- Event 5 -->
+                    <div class="reveal delay-300 card-hover bg-white border border-stone-100 rounded-2xl p-5 flex gap-5 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 bg-navy-900 rounded-xl flex flex-col items-center justify-center text-white">
+                            <span class="text-xs font-medium text-navy-300">MAY</span>
+                            <span class="text-xl font-serif font-semibold leading-none">23</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 bg-gold-50 text-gold-700 text-[10px] font-semibold rounded-md uppercase">Milestone</span>
+                            </div>
+                            <h4 class="text-base font-semibold text-navy-900 mb-1">Class of 2025 Graduation Ceremony</h4>
+                            <p class="text-sm text-stone-500">Wildcat Stadium. 10:00 AM. Gates open at 8:30 AM. Each graduate receives 6 tickets.</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-stone-300 flex-shrink-0 mt-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-navy-50 rounded-full mb-4">
+                    <span class="w-1.5 h-1.5 bg-navy-500 rounded-full"></span>
+                    <span class="text-[11px] font-semibold tracking-[0.15em] uppercase text-navy-700">Testimonials</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-serif font-medium tracking-tight text-navy-900 leading-[1.15] mb-4">
+                    Voices of <span class="text-gold-600">WCHS</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="reveal delay-100 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl p-8">
+                    <div class="flex gap-1 mb-4">
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="text-sm text-stone-600 leading-relaxed mb-6 italic">"WCHS didn't just prepare me for college — it prepared me for life. The teachers genuinely care, and the opportunities here are incredible. I graduated with 30 college credits!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/student1/80/80.jpg" alt="Student" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold text-navy-900">Sarah Mitchell</div>
+                            <div class="text-xs text-stone-400">Class of 2024, now at Stanford</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="reveal delay-200 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl p-8">
+                    <div class="flex gap-1 mb-4">
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="text-sm text-stone-600 leading-relaxed mb-6 italic">"As a parent, I couldn't ask for a better school. The communication is excellent, and my children have thrived both academically and socially. The community here is special."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/parent1/80/80.jpg" alt="Parent" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold text-navy-900">David & Maria Chen</div>
+                            <div class="text-xs text-stone-400">Parents of two WCHS students</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="reveal delay-300 card-hover bg-[#FBF9F6] border border-stone-100 rounded-2xl p-8">
+                    <div class="flex gap-1 mb-4">
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-gold-400 fill-gold-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="text-sm text-stone-600 leading-relaxed mb-6 italic">"Teaching at WCHS for 15 years has been the privilege of my career. The administration supports innovation, and our students never cease to amaze me with their potential."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/teacher1/80/80.jpg" alt="Teacher" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold text-navy-900">Dr. James Patterson</div>
+                            <div class="text-xs text-stone-400">AP Biology Teacher, 15 years</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 lg:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative bg-navy-900 rounded-3xl overflow-hidden p-10 md:p-16 lg:p-20">
+                <!-- Decorations -->
+                <div class="absolute top-0 right-0 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-60 h-60 bg-navy-600/30 rounded-full blur-3xl"></div>
+                <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><circle cx=%2220%22 cy=%2220%22 r=%221%22 fill=%22white%22/></svg>');"></div>
+
+                <div class="relative z-10 text-center max-w-2xl mx-auto reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 border border-white/20 rounded-full mb-6 backdrop-blur-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+                        <span class="text-white/80 text-xs font-medium tracking-wide uppercase">Now Enrolling</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-medium text-white leading-[1.15] mb-4">
+                        Join the Wildcat <span class="gold-gradient">Family</span>
+                    </h2>
+                    <p class="text-lg text-navy-200 leading-relaxed mb-8">
+                        Schedule a campus tour, attend an open house, or start your enrollment application today. Discover why families choose WCHS.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#contact" class="inline-flex items-center gap-2 px-8 py-4 bg-gold-500 text-navy-950 text-sm font-semibold rounded-xl hover:bg-gold-400 transition-all shadow-lg hover:shadow-xl">
+                            Schedule a Tour
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 px-8 py-4 bg-white/10 text-white text-sm font-medium rounded-xl hover:bg-white/20 transition-all border border-white/20">
+                            Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-navy-50 rounded-full mb-4">
+                        <span class="w-1.5 h-1.5 bg-navy-500 rounded-full"></span>
+                        <span class="text-[11px] font-semibold tracking-[0.15em] uppercase text-navy-700">Get in Touch</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-medium tracking-tight text-navy-900 leading-[1.15] mb-4">
+                        Contact <span class="text-gold-600">Us</span>
+                    </h2>
+                    <p class="text-base text-stone-500 leading-relaxed mb-8">
+                        We'd love to hear from you. Whether you have questions about enrollment, academics, or events, our team is here to help.
+                    </p>
+
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-navy-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-navy-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-navy-900 mb-1">Address</h4>
+                                <p class="text-sm text-stone-500">1200 Wildcat Drive<br>Washington County, TX 76543</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-navy-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-navy-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-navy-900 mb-1">Phone</h4>
+                                <p class="text-sm text-stone-500">Main: (555) 123-4567<br>Attendance: (555) 123-4568</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-navy-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-navy-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-navy-900 mb-1">Office Hours</h4>
+                                <p class="text-sm text-stone-500">Mon-Fri: 7:30 AM – 4:00 PM<br>Sat-Sun: Closed</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-navy-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-navy-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-navy-900 mb-1">Email</h4>
+                                <p class="text-sm text-stone-500">info@wchs.edu<br>admissions@wchs.edu</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map placeholder -->
+                    <div class="relative rounded-2xl overflow-hidden h-48 bg-navy-50 border border-stone-100">
+                        <img src="https://picsum.photos/seed/wchs-map/800/300.jpg" alt="Map" class="w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <a href="#" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-navy-900 text-sm font-medium rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                                Open in Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="reveal delay-200">
+                    <form id="contactForm" class="bg-[#FBF9F6] border border-stone-100 rounded-2xl p-8 lg:p-10">
+                        <h3 class="text-xl font-serif font-medium text-navy-900 mb-6">Send Us a Message</h3>
+                        <div class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-medium text-stone-600 mb-1.5">First Name *</label>
+                                    <input type="text" required class="w-full px-4 py-3 bg-white border border-stone-200 rounded-xl text-sm text-navy-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-300 transition-all" placeholder="John">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-stone-600 mb-1.5">Last Name *</label>
+                                    <input type="text" required class="w-full px-4 py-3 bg-white border border-stone-200 rounded-xl text-sm text-navy-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-300 transition-all" placeholder="Doe">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-600 mb-1.5">Email Address *</label>
+                                <input type="email" required class="w-full px-4 py-3 bg-white border border-stone-200 rounded-xl text-sm text-navy-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-300 transition-all" placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-600 mb-1.5">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-3 bg-white border border-stone-200 rounded-xl text-sm text-navy-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-300 transition-all" placeholder="(555) 000-0000">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-600 mb-1.5">Topic *</label>
+                                <select required class="w-full px-4 py-3 bg-white border border-stone-200 rounded-xl text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-300 transition-all appearance-none" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2378716c%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><polyline points=%226 9 12 15 18 9%22/></svg>'); background-repeat: no-repeat; background-position: right 12px center;">
+                                    <option value="" disabled selected>Select a topic</option>
+                                    <option>Enrollment Information</option>
+                                    <option>Academics</option>
+                                    <option>Athletics</option>
+                                    <option>Clubs & Activities</option>
+                                    <option>Schedule a Tour</option>
+                                    <option>General Inquiry</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-600 mb-1.5">Message *</label>
+                                <textarea required rows="4" class="w-full px-4 py-3 bg-white border border-stone-200 rounded-xl text-sm text-navy-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-300 transition-all resize-none" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-navy-900 text-white text-sm font-semibold rounded-xl hover:bg-navy-800 transition-all shadow-md hover:shadow-lg">
+                                Send Message
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center border border-white/10">
+                            <span class="text-gold-400 font-serif font-bold text-lg">W</span>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-sm block leading-tight">Washington County</span>
+                            <span class="text-navy-400 text-xs tracking-wider uppercase">High School</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-navy-300 leading-relaxed mb-6">Nurturing minds, building character, and preparing students for a world of opportunities since 1952.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/10 transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4 text-navy-300"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/10 transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4 text-navy-300"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/10 transition-colors">
+                            <i data-lucide="twitter" class="w-4 h-4 text-navy-300"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/10 transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4 text-navy-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-sm font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">About WCHS</a></li>
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">Academics</a></li>
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">Athletics</a></li>
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">Arts & Performance</a></li>
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">Clubs & Organizations</a></li>
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">School Calendar</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="text-sm font-semibold text-white mb-4">Resources</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">Student Portal</a></li>
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">Parent Portal</a></li>
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">Library Catalog</a></li>
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">Counseling Services</a></li>
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">College & Career</a></li>
+                        <li><a href="#" class="text-sm text-navy-300 hover:text-white transition-colors">Bell Schedule</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-sm font-semibold text-white mb-4">Stay Connected</h4>
+                    <p class="text-sm text-navy-300 leading-relaxed mb-4">Subscribe to our weekly newsletter for the latest updates and news.</p>
+                    <form id="newsletterForm" class="space-y-3">
+                        <input type="email" required placeholder="Your email address" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-navy-400 focus:outline-none focus:ring-2 focus:ring-gold-500/30 focus:border-gold-500/50 transition-all">
+                        <button type="submit" class="w-full px-4 py-3 bg-gold-500 text-navy-950 text-sm font-semibold rounded-xl hover:bg-gold-400 transition-all">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-navy-400">© 2025 Washington County High School. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-xs text-navy-400 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-xs text-navy-400 hover:text-white transition-colors">Terms of Use</a>
+                    <a href="#" class="text-xs text-navy-400 hover:text-white transition-colors">Accessibility</a>
+                    <a href="#" class="text-xs text-navy-400 hover:text-white transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-6 right-6 z-40 w-12 h-12 bg-navy-900 text-white rounded-xl shadow-lg hover:shadow-xl transition-all opacity-0 invisible hover:bg-navy-800 flex items-center justify-center">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 bg-navy-900 text-white text-sm font-medium rounded-xl shadow-xl flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMessage">Message sent successfully!</span>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const menuClose = document.getElementById('menuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            setTimeout(() => menuOverlay.style.opacity = '1', 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.style.opacity = '0';
+            setTimeout(() => menuOverlay.classList.add('hidden'), 300);
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', openMenu);
+        menuClose.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Stat Counter
+        const counters = document.querySelectorAll('.stat-counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target);
+                    if (el.dataset.counted) return;
+                    el.dataset.counted = 'true';
+                    let current = 0;
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = Math.floor(current).toLocaleString();
+                    }, 16);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(c => counterObserver.observe(c));
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const scroll = window.scrollY;
+            if (scroll > 100) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+            lastScroll = scroll;
+        });
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Message sent successfully! We\'ll get back to you soon.');
+            this.reset();
+        });
+
+        // Newsletter Form
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Subscribed! Check your inbox for confirmation.');
+            this.reset();
+        });
+
+        // Active nav link highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('text-navy-900');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-navy-900');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
